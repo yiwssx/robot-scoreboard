@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
-import preact from "@preact/preset-vite";
 import { resolve } from "node:path";
 
 export default defineConfig({
-  plugins: [preact({ devToolsEnabled: false, prefreshEnabled: false })],
+  // Vite 8 handles TSX natively; this app uses Preact directly, without prerendering.
+  oxc: { jsx: { runtime: "automatic", importSource: "preact" } },
   publicDir: resolve(__dirname, "static"),
   build: {
     outDir: resolve(__dirname, "../dist/client"),
