@@ -194,15 +194,21 @@ The generated package contains `server/`, `dist/client/`, production dependencie
 
 The release workflow uses the same critical validation gates as field CI: build/check/tests, OBS stress, live field check, backup/restore drill, audit, package build, and staged-package runtime verification. For tag-based releases, the tag must match the `package.json` version (`v<version>`) so artifact version metadata cannot diverge.
 
-## Work tracking
+## Documentation map and work tracking
 
-Use GitHub Issues as the single source of truth for outstanding work, acceptance criteria, progress, and verified completion. Link relevant PRs and evidence to the issue. Do not maintain parallel Markdown trackers or create placeholder issues when no work exists. Preserve technical procedures and report vulnerabilities privately as described in [the security policy](.github/SECURITY.md).
+| Purpose | Canonical reference |
+| --- | --- |
+| Competition, client, broadcast and output boundaries | [Client & Broadcast Architecture](docs/CLIENT-BROADCAST-ARCHITECTURE.md) |
+| Dependency maintenance and field freeze | [Dependency Automation](docs/DEPENDENCY-AUTOMATION.md) |
+| Physical competition qualification | [Field Acceptance Checklist](docs/FIELD-ACCEPTANCE-CHECKLIST.md) |
+| Current work, release-specific evidence and completion | [GitHub Issues](https://github.com/yiwssx/robot-scoreboard/issues) |
+| Private vulnerability reporting | [Security Policy](.github/SECURITY.md) |
+
+GitHub Issues are the single source of truth for outstanding work, acceptance criteria, progress and verified completion. Link relevant PRs and evidence to the issue. Do not maintain parallel Markdown trackers or create placeholder issues when no work exists.
 
 ## Field acceptance
 
-CI does not replace physical field acceptance. Before declaring a release **Field Approved**, test the actual central machine + OBS + Team A/B devices + LAN + audio + power recovery using `docs/FIELD-ACCEPTANCE-CHECKLIST.md`. This checklist is a reusable test procedure, not a live tracker. Record release-specific results and evidence in the corresponding GitHub Issue; do not tick the repository template as if it were a completed field test.
-
-For Client/Broadcast details, see `docs/CLIENT-BROADCAST-ARCHITECTURE.md`.
+CI does not replace physical field acceptance. Before declaring a release **Field Approved**, test the actual central machine + OBS + Team A/B devices + LAN + audio + power recovery using the [Field Acceptance Checklist](docs/FIELD-ACCEPTANCE-CHECKLIST.md). This checklist is a reusable test procedure, not a live tracker. Record release-specific results and evidence in the corresponding GitHub Issue; do not tick the repository template as if it were a completed field test.
 
 ## Project purpose, origin, and license
 
