@@ -194,9 +194,13 @@ The generated package contains `server/`, `dist/client/`, production dependencie
 
 The release workflow uses the same critical validation gates as field CI: build/check/tests, OBS stress, live field check, backup/restore drill, audit, package build, and staged-package runtime verification. For tag-based releases, the tag must match the `package.json` version (`v<version>`) so artifact version metadata cannot diverge.
 
+## Work tracking
+
+Use GitHub Issues as the single source of truth for outstanding work, acceptance criteria, progress, and verified completion. Link relevant PRs and evidence to the issue. Do not maintain parallel Markdown trackers or create placeholder issues when no work exists. Preserve technical procedures and report vulnerabilities privately as described in [the security policy](.github/SECURITY.md).
+
 ## Field acceptance
 
-CI does not replace physical field acceptance. Before declaring a release **Field Approved**, test the actual central machine + OBS + Team A/B devices + LAN + audio + power recovery using `docs/FIELD-ACCEPTANCE-CHECKLIST.md`.
+CI does not replace physical field acceptance. Before declaring a release **Field Approved**, test the actual central machine + OBS + Team A/B devices + LAN + audio + power recovery using `docs/FIELD-ACCEPTANCE-CHECKLIST.md`. This checklist is a reusable test procedure, not a live tracker. Record release-specific results and evidence in the corresponding GitHub Issue; do not tick the repository template as if it were a completed field test.
 
 For Client/Broadcast details, see `docs/CLIENT-BROADCAST-ARCHITECTURE.md`.
 
